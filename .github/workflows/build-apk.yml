@@ -56,6 +56,16 @@ jobs:
               || rm -f app/src/main/assets/models/modnet_matting.tflite
           fi
 
+      - name: Fetch ORMBG (RMBG-1.4) 1024x1024 Studio Cutout Model
+        run: |
+          mkdir -p app/src/main/assets/models
+          if [ ! -s app/src/main/assets/models/ormbg.tflite ]; then
+            curl -L -f --retry 3 --connect-timeout 20 \
+              -o app/src/main/assets/models/ormbg.tflite \
+              "https://huggingface.co/litert-community/ormbg-LiteRT/resolve/main/ormbg.tflite" \
+              || rm -f app/src/main/assets/models/ormbg.tflite
+          fi
+
       - name: Run Engine Unit Tests
         run: gradle testDebugUnitTest --no-daemon
 
